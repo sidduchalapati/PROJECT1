@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Profile</title>
+
+    <style>
+        body {
+            background-color: lightyellow;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: blue;
+        }
+
+        p {
+            color: green;
+            font-size: 20px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Student Profile</h1>
+
+    <p>Name: siddu
+    </p>
+    <p>Course: Diploma</p>
+
+    <button onclick="showMessage()">
+        Click Here
+    </button>
+
+    <h3 id="msg"></h3>
+
+    <script>
+        function showMessage() {
+            document.getElementById("msg").innerHTML =
+                "Welcome to My Profile!";
+        }
+    </script>
+
+</body>
+
+</html>

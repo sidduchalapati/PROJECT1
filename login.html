@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f5fa;
+            color: #222;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #172554;
+            color: white;
+            padding: 25px 18px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+        }
+
+        .profile {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 27px;
+            color: #172554;
+        }
+
+        /* Sections */
+        .content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 13px 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        th {
+            color: #64748b;
+        }
+
+        .progress {
+            height: 9px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .bar {
+            height: 9px;
+            background: #2563eb;
+            border-radius: 10px;
+        }
+
+        .assignment {
+            padding: 13px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .assignment p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        button {
+            border: none;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        @media(max-width: 1000px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 9px;
+                font-size: 13px;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .cards {
+                gap: 10px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card h2 {
+                font-size: 22px;
+            }
+
+            .section {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <div class="logo">🎓 EduPanel</div>
+
+            <a href="#" class="active">🏠 Dashboard</a>
+            <a href="#attendance">📊 Attendance</a>
+            <a href="#results">📝 Results</a>
+            <a href="#timetable">📅 Timetable</a>
+            <a href="#assignments">📚 Assignments</a>
+            <a href="#exams">📋 Exams</a>
+        </aside>
+
+        <main class="main">
+
+            <div class="header">
+                <h1>Student Dashboard</h1>
+                <div class="profile">👤 Student</div>
+            </div>
+
+            <h2 style="margin-bottom:20px;">
+                Welcome Back, Siddu! 👋
+            </h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total Attendance</h3>
+                    <h2>85%</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Overall Percentage</h3>
+                    <h2>82%</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Assignments</h3>
+                    <h2>08</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Upcoming Exams</h3>
+                    <h2>03</h2>
+                </div>
+
+            </div>
+
+            <div class="content">
+
+                <div>
+
+                    <div class="section" id="attendance">
+                        <h2>📊 Attendance Overview</h2>
+
+                        <p>Computer Engineering</p>
+                        <div class="progress">
+                            <div class="bar" style="width:85%"></div>
+                        </div>
+                        <p style="margin-top:8px;">85% Attendance</p>
+
+                        <br>
+
+                        <p>Mathematics</p>
+                        <div class="progress">
+                            <div class="bar" style="width:90%"></div>
+                        </div>
+                        <p style="margin-top:8px;">90% Attendance</p>
+                    </div>
+
+                    <div class="section" id="results">
+                        <h2>📝 Recent Results</h2>
+
+                        <table>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Marks</th>
+                                <th>Grade</th>
+                            </tr>
+
+                            <tr>
+                                <td>Mathematics</td>
+                                <td>85</td>
+                                <td>A</td>
+                            </tr>
+
+                            <tr>
+                                <td>DBMS</td>
+                                <td>78</td>
+                                <td>B+</td>
+                            </tr>
+
+                            <tr>
+                                <td>Programming</td>
+                                <td>92</td>
+                                <td>A+</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="section" id="timetable">
+                        <h2>📅 Today's Timetable</h2>
+
+                        <table>
+                            <tr>
+                                <th>Time</th>
+                                <th>Subject</th>
+                            </tr>
+                            <tr>
+                                <td>9:00 AM</td>
+                                <td>Mathematics</td>
+                            </tr>
+                            <tr>
+                                <td>10:00 AM</td>
+                                <td>DBMS</td>
+                            </tr>
+                            <tr>
+                                <td>11:00 AM</td>
+                                <td>Programming</td>
+                            </tr>
+                            <tr>
+                                <td>1:00 PM</td>
+                                <td>Data Structures</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <div class="section" id="assignments">
+                        <h2>📚 Assignments</h2>
+
+                        <div class="assignment">
+                            <strong>DBMS Assignment</strong>
+                            <p>Due: 15 December</p>
+                        </div>
+
+                        <div class="assignment">
+                            <strong>C Programming</strong>
+                            <p>Due: 18 December</p>
+                        </div>
+
+                        <div class="assignment">
+                            <strong>Data Structures</strong>
+                            <p>Due: 20 December</p>
+                        </div>
+                    </div>
+
+                    <div class="section" id="exams">
+                        <h2>📋 Upcoming Exams</h2>
+
+                        <div class="assignment">
+                            <strong>Mathematics</strong>
+                            <p>22 December 2026</p>
+                        </div>
+
+                        <div class="assignment">
+                            <strong>DBMS</strong>
+                            <p>24 December 2026</p>
+                        </div>
+
+                        <div class="assignment">
+                            <strong>Programming</strong>
+                            <p>27 December 2026</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>⚡ Quick Actions</h2>
+                        <button onclick="alert('Welcome to your dashboard!')">
+                            View Profile
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
